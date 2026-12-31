@@ -24,5 +24,6 @@ window.INVITE = {
   phone: "+91 7699691206",                         // contact number shown on the page. "" to hide it
   whatsapp: "917699691206",                        // RSVP number with country code, digits only: "91XXXXXXXXXX"
 
-  youtubeId: "dCUNATCL66Y"                         // Bismillah — Salim Sulaiman Music (official). "" for no music
+  youtubeId: "dCUNATCL66Y",                        // Bismillah — Salim Sulaiman Music (official). "" for no music
+  musicStart: 37                                   // second the song starts from: 37 = where "Bismillah" is first sung
 };

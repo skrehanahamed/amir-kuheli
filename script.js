@@ -188,6 +188,7 @@
 
   // Music, through YouTube's own small player at the foot of the page
   const sound = $("sound");
+  const musicStart = Math.floor(Number(c.musicStart) || 0);
   let player, ready = false, wanted = false, playing = false;
   const paint = () => {
     sound.setAttribute("aria-pressed", playing);
@@ -198,7 +199,7 @@
       player = new YT.Player("yt", {
         width: "100%", height: "100%", videoId: c.youtubeId,
         host: "https://www.youtube-nocookie.com",
-        playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: c.youtubeId, origin: location.origin },
+        playerVars: { playsinline: 1, rel: 0, start: musicStart, origin: location.origin },
         events: {
           onReady: () => {
             ready = true;
@@ -208,7 +209,8 @@
             }
           },
           onStateChange: (e) => {
-            if (e.data === 0 && wanted) {
+            if (e.data === 0 && wanted) { // ended: repeat from the same place
+              player.seekTo(musicStart, true);
               player.playVideo();
               return;
             }
