@@ -1,12 +1,12 @@
 // Edit your invitation here. Leave a value as "" to hide it on the site.
 window.INVITE = {
-  groom: "Amir Faizan",
+  groom: "Sk Amir Faizan",
   bride: "Kuheli Khatun",
-  groomBn: "আমির ফাইজান",                          // names in Bengali: please check the spelling
+  groomBn: "সেখ আমির ফাইজান",                          // names in Bengali: please check the spelling
   brideBn: "কুহেলি খাতুন",
-  groomParents: "",                                // e.g. "Father's name & Mother's name"
+  groomParents: "Sk Azizul Haque",                 // shown as "One and only son of ..."
   brideParents: "Kousher Ali & Sabila Khatun",
-  groomParentsBn: "",
+  groomParentsBn: "সেখ আজিজুল হক",
   brideParentsBn: "কাউসার আলী ও সাবিলা খাতুন",
 
   // Date and start time in India (24-hour format, e.g. "11:00" for 11 AM).

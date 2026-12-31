@@ -104,7 +104,7 @@
     all("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
     all("select option").forEach((o) => { o.textContent = digits(o.value); });
     put("guest", guest && L(`For ${guest}`, `${guest}-এর জন্য`));
-    put("groomParents", c.groomParents && L(`Son of ${c.groomParents}`, `পিতা-মাতা: ${c.groomParentsBn || c.groomParents}`));
+    put("groomParents", c.groomParents && L(`One and only son of ${c.groomParents}`, `${c.groomParentsBn || c.groomParents}-এর একমাত্র পুত্র`));
     put("brideParents", c.brideParents && L(`Daughter of ${c.brideParents}`, `পিতা-মাতা: ${c.brideParentsBn || c.brideParents}`));
     put("venueName", L(c.venueName, c.venueNameBn));
     calendar();
@@ -119,7 +119,7 @@
   all("[data-lang]").forEach((b) => { b.onclick = () => speak(b.dataset.lang); });
 
   all("select option").forEach((o) => { o.value = o.textContent; });
-  $("mono").textContent = `${c.groom[0]} & ${c.bride[0]}`;
+  $("mono").textContent = [c.groom, c.bride].map((n) => n.replace(/^Sk\.?\s+/i, "")[0]).join(" & ");
   document.title = `${c.groom} & ${c.bride}: Engagement Invitation`;
   $("mapLink").href = c.mapLink;
   $("map").src = `https://maps.google.com/maps?q=${encodeURIComponent(c.mapPin)}&z=16&output=embed`;
