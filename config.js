@@ -9,10 +9,10 @@ window.INVITE = {
   groomParentsBn: "",
   brideParentsBn: "কাউসার আলী ও সাবিলা খাতুন",
 
-  // Date and start time in India. Leave time as "" until it is fixed, e.g. "18:00" for 6 PM.
+  // Date and start time in India (24-hour format, e.g. "11:00" for 11 AM).
   date: "2027-01-15",
-  time: "",
-  durationHours: 4,
+  time: "11:00",
+  durationHours: 7,
 
   venueName: "Bride's house",                                   // e.g. the hall's name
   venueNameBn: "কনের বাড়ি",
@@ -21,7 +21,8 @@ window.INVITE = {
   mapLink: "https://maps.app.goo.gl/UCKnKWtPtZXD2BLp8",
   mapPin: "22.602762,88.37088",
 
-  whatsapp: "",                                    // RSVP number with country code, digits only: "91XXXXXXXXXX"
+  phone: "+91 7699691206",                         // contact number shown on the page. "" to hide it
+  whatsapp: "917699691206",                        // RSVP number with country code, digits only: "91XXXXXXXXXX"
 
-  youtubeId: "iNje15cYz-8"                         // Shukran Allah (official audio). "" for no music
+  youtubeId: "dCUNATCL66Y"                         // Bismillah — Salim Sulaiman Music (official). "" for no music
 };

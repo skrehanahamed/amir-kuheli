@@ -18,11 +18,11 @@
     famBody: "আল্লাহর রহমতে আমাদের দুই পরিবার এক হতে চলেছে। আপনাদের উপস্থিতি ও দোয়া আমাদের আনন্দকে পূর্ণ করবে।",
     countTitle: "বাগদানের আর বাকি", days: "দিন", hours: "ঘণ্টা", minutes: "মিনিট", seconds: "সেকেন্ড",
     tbaLong: "তারিখ শীঘ্রই জানানো হবে, ইনশাআল্লাহ।",
-    eventTitle: "অনুষ্ঠানের বিবরণ", date: "তারিখ", time: "সময়", venue: "স্থান",
+    eventTitle: "অনুষ্ঠানের বিবরণ", saveDate: "তারিখটি মনে রাখুন", date: "তারিখ", time: "সময়", venue: "স্থান",
     calendar: "ক্যালেন্ডারে যোগ করুন", openMap: "গুগল ম্যাপে দেখুন",
     rsvpTitle: "উপস্থিতি জানান", rsvpBody: "আপনি আসছেন কি না, দয়া করে আমাদের জানান।",
     yourName: "আপনার নাম", phone: "ফোন নম্বর (ঐচ্ছিক)", guests: "কতজন আসবেন",
-    confirm: "হোয়াটসঅ্যাপে নিশ্চিত করুন", rsvpSoon: "শীঘ্রই চালু হবে, ইনশাআল্লাহ।",
+    confirm: "হোয়াটসঅ্যাপে নিশ্চিত করুন", rsvpSoon: "শীঘ্রই চালু হবে, ইনশাআল্লাহ।", contact: "যেকোনো প্রয়োজনে ফোন করুন:",
     duaTitle: "হবু দম্পতির জন্য দোয়া",
     dua: "আল্লাহ তোমাদের বরকত দান করুন, তোমাদের ওপর বরকত বর্ষণ করুন এবং কল্যাণের সঙ্গে তোমাদের একত্রিত রাখুন।",
     share: "আমন্ত্রণটি শেয়ার করুন"
@@ -36,20 +36,39 @@
 
   const start = c.date ? new Date(`${c.date}T${c.time || "00:00"}:00+05:30`) : null;
   const dated = start && !isNaN(start);
+  const pad = (n) => String(n).padStart(2, "0");
+  const partOfDay = (h) => (h < 4 ? "রাত" : h < 12 ? "সকাল" : h < 16 ? "দুপুর" : h < 18 ? "বিকেল" : h < 20 ? "সন্ধ্যা" : "রাত");
+  const fmtClock = (h, m) => {
+    const clock = `${h % 12 || 12}:${pad(m)}`;
+    return L(`${clock} ${h < 12 ? "AM" : "PM"}`, `${partOfDay(h)} ${digits(clock)}`);
+  };
   const dateText = () => dated
     ? start.toLocaleDateString(L("en-IN", "bn-IN-u-nu-beng"), { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long", year: "numeric" })
     : L("To be announced", "শীঘ্রই জানানো হবে");
+  const compactDateText = () => {
+    if (!dated) return L("Date to be announced", "তারিখ শীঘ্রই জানানো হবে");
+    const d = start.toLocaleDateString(L("en-IN", "bn-IN-u-nu-beng"), { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric" });
+    if (!c.time) return d;
+    const [hh, mm] = c.time.split(":").map(Number);
+    return `${d} · ${fmtClock(hh, mm)}`;
+  };
   const timeText = () => {
     if (!dated || !c.time) return L("To be announced", "শীঘ্রই জানানো হবে");
-    const [h, m] = c.time.split(":");
-    const clock = `${h % 12 || 12}:${m}`;
-    const part = h < 4 ? "রাত" : h < 12 ? "সকাল" : h < 16 ? "দুপুর" : h < 18 ? "বিকেল" : h < 20 ? "সন্ধ্যা" : "রাত";
-    return L(`${clock} ${h < 12 ? "AM" : "PM"} onwards`, `${part} ${digits(clock)} থেকে`);
+    const [hh, mm] = c.time.split(":").map(Number);
+    if (c.durationHours) {
+      const endH = (hh + Number(c.durationHours)) % 24;
+      return `${fmtClock(hh, mm)} – ${fmtClock(endH, mm)}`;
+    }
+    return L(`${fmtClock(hh, mm)} onwards`, `${fmtClock(hh, mm)} থেকে`);
+  };
+  const timeRangeText = () => {
+    if (!dated || !c.time || !c.durationHours) return "";
+    return L("IST · In shaa Allah", "ভারতীয় সময় অনুযায়ী");
   };
 
   const tick = () => {
     const left = dated ? Math.max(0, Math.floor((start - Date.now()) / 1000)) : null;
-    const set = (id, n) => { $(id).textContent = left === null ? "–" : digits(n); };
+    const set = (id, n) => { $(id).textContent = left === null ? "–" : digits(pad(n)); };
     set("d", Math.floor(left / 86400));
     set("h", Math.floor(left / 3600) % 24);
     set("m", Math.floor(left / 60) % 60);
@@ -61,7 +80,9 @@
     all("[data-i]").forEach((el) => { el.textContent = lang === "bn" ? BN[el.dataset.i] : EN[el.dataset.i]; });
     all("[data-t]").forEach((el) => { el.textContent = L(c[el.dataset.t], c[`${el.dataset.t}Bn`]); });
     all("[data-date]").forEach((el) => { el.textContent = dateText(); });
+    all("[data-compact]").forEach((el) => { el.textContent = compactDateText(); });
     all("[data-time]").forEach((el) => { el.textContent = timeText(); });
+    all("[data-timerange]").forEach((el) => { el.textContent = timeRangeText(); });
     all("[data-place]").forEach((el) => { el.textContent = L(c.venueAddress, c.venueAddressBn); });
     all("[data-house]").forEach((el) => { el.textContent = L(c.venueName, c.venueNameBn); });
     all("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
@@ -88,6 +109,18 @@
   $("soon").hidden = dated;
   if (dated) setInterval(tick, 1000);
 
+  // ---------- Scroll progress ----------
+  const progress = $("progress");
+  if (progress) {
+    const updateProgress = () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      progress.style.transform = `scaleX(${h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0})`;
+    };
+    addEventListener("scroll", updateProgress, { passive: true });
+    addEventListener("resize", updateProgress, { passive: true });
+    updateProgress();
+  }
+
   // ---------- Menu ----------
   const burger = $("burger");
   const menu = (on) => { burger.setAttribute("aria-expanded", on); $("menu").classList.toggle("show", on); };
@@ -99,6 +132,11 @@
   const number = c.whatsapp.replace(/\D/g, "");
   $("confirm").disabled = !number;
   $("rsvpSoon").hidden = !!number;
+  if (c.phone) {
+    $("contact").hidden = false;
+    $("contactLink").textContent = c.phone;
+    $("contactLink").href = `tel:${c.phone.replace(/[^\d+]/g, "")}`;
+  }
   $("form").onsubmit = (e) => {
     e.preventDefault();
     if (!number) return;
@@ -140,12 +178,32 @@
   if (c.youtubeId) {
     window.onYouTubeIframeAPIReady = () => {
       player = new YT.Player("yt", {
-        width: 200, height: 200, videoId: c.youtubeId,
+        width: "100%", height: "100%", videoId: c.youtubeId,
         host: "https://www.youtube-nocookie.com",
         playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: c.youtubeId, origin: location.origin },
         events: {
-          onReady: () => { ready = true; if (wanted) player.playVideo(); },
-          onStateChange: (e) => { playing = e.data === 1 || e.data === 3; paint(); }
+          onReady: () => {
+            ready = true;
+            if (wanted) {
+              player.unMute();
+              player.playVideo();
+            }
+          },
+          onStateChange: (e) => {
+            if (e.data === 0 && wanted) {
+              player.playVideo();
+              return;
+            }
+            playing = e.data === 1 || e.data === 3;
+            paint();
+          },
+          // The video was removed or can't be embedded: don't leave a dead button behind
+          onError: () => {
+            wanted = playing = false;
+            c.youtubeId = "";
+            sound.hidden = true;
+            all(".player, #songCredit, .gate-note").forEach((el) => { el.hidden = true; });
+          }
         }
       });
     };
@@ -156,9 +214,14 @@
     document.querySelectorAll(".player, #songCredit, .gate-note").forEach((el) => { el.hidden = true; });
   }
   sound.onclick = () => {
-    wanted = !playing;
+    wanted = ready ? !playing : !wanted;
     if (!ready) return;
-    playing ? player.pauseVideo() : player.playVideo();
+    if (playing) {
+      player.pauseVideo();
+    } else {
+      player.unMute();
+      player.playVideo();
+    }
   };
 
   // Blossoms: a burst when the doors open, then a gentle fall
@@ -200,7 +263,10 @@
   $("open").onclick = () => {
     if (gate.classList.contains("open")) return;
     wanted = true;
-    if (ready) player.playVideo();
+    if (ready) {
+      player.unMute();
+      player.playVideo();
+    }
     if (!calm) {
       for (let i = 0; i < 36; i++) setTimeout(petal, 150 + i * 14, true);
       setInterval(petal, 2400);

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Amir Faizan & Kuheli Khatun: Engagement Invitation</title>
-<meta name="description" content="With the blessings of Allah, you are invited to our engagement.">
+<title>Amir Faizan &amp; Kuheli Khatun: Engagement Invitation</title>
+<meta name="description" content="With the blessings of Allah, you are invited to our engagement on 15 January 2027, 11:00 AM to 6:00 PM.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0d4a3d">
-<meta property="og:title" content="Amir Faizan & Kuheli Khatun are getting engaged">
-<meta property="og:description" content="With the blessings of Allah, you are invited to our engagement.">
+<meta name="theme-color" content="#3a1222">
+<meta property="og:title" content="Amir Faizan &amp; Kuheli Khatun are getting engaged">
+<meta property="og:description" content="15 January 2027 · 11:00 AM – 6:00 PM — With the blessings of Allah, you are invited to our engagement.">
 <meta property="og:url" content="https://skrehanahamed.github.io/amir-kuheli/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://skrehanahamed.github.io/amir-kuheli/assets/share.jpg">
@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/mosque.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Amiri&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=Galada&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Galada&family=Hind+Siliguri:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <noscript><style>.gate,.sound{display:none!important}</style></noscript>
 </head>
@@ -29,6 +29,7 @@
   <div class="gate-copy">
     <p class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
     <p class="gate-guest" id="guest" hidden></p>
+    <p class="gate-date" data-compact></p>
     <button class="seal" id="open" type="button"><img src="assets/medallion.webp" alt=""><span data-i="open">Open the invitation</span></button>
     <p class="gate-names"><span data-t="groom">Amir Faizan</span> <b data-i="and">&amp;</b> <span data-t="bride">Kuheli Khatun</span></p>
     <p class="gate-bn bn accent" lang="bn"><span data-t="groomBn">আমির ফাইজান</span> ও <span data-t="brideBn">কুহেলি খাতুন</span></p>
@@ -41,6 +42,7 @@
 
 <main id="main">
   <header class="bar">
+    <div class="progress" id="progress" aria-hidden="true"></div>
     <a class="mono" href="#top" id="mono">A &amp; K</a>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="bn" lang="bn">বাংলা</button></div>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
@@ -53,11 +55,13 @@
   </header>
 
   <section class="hero" id="top">
+    <div class="aurora" aria-hidden="true"></div>
     <div class="rings" aria-hidden="true"></div>
     <div class="lantern l1" aria-hidden="true"><img src="assets/lamp.webp" alt=""></div>
     <div class="lantern l2" aria-hidden="true"><img src="assets/lamp.webp" alt=""></div>
     <div class="hero-copy">
       <p class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+      <p class="save-pill"><i class="dot" aria-hidden="true"></i><span data-compact></span></p>
       <p class="invited" data-i="invited">You are cordially invited to the</p>
       <p class="ceremony" data-i="ceremony">Engagement Ceremony</p>
       <p class="of" data-i="of">of</p>
@@ -65,10 +69,10 @@
       <p class="lead" data-i="lead">With the blessings of our families, we are delighted to invite you to celebrate our engagement.</p>
     </div>
     <ul class="strip">
-      <li><i class="ic i-heart"></i><span data-i="engagement">Engagement</span><span data-i="insha">In shaa Allah</span></li>
+      <li><i class="ic i-heart"></i><span data-i="engagement">Engagement</span><span class="meta" data-i="insha">In shaa Allah</span></li>
       <li><i class="ic i-date"></i><span data-date></span></li>
-      <li><i class="ic i-time"></i><span data-time></span></li>
-      <li><i class="ic i-place"></i><span data-house></span><span data-place></span></li>
+      <li><i class="ic i-time"></i><span data-time></span><span class="meta" data-timerange></span></li>
+      <li><i class="ic i-place"></i><span data-house></span><span class="meta" data-place></span></li>
     </ul>
   </section>
 
@@ -102,12 +106,13 @@
     <h2 data-i="famTitle">With our families’ blessings</h2>
     <p class="body" data-i="famBody">By the grace of Allah, our two families are coming together. Your presence and your duas would complete our joy.</p>
     <div class="pair">
-      <div><h3 data-t="groom">Amir Faizan</h3><p id="groomParents" hidden></p></div>
-      <div><h3 data-t="bride">Kuheli Khatun</h3><p id="brideParents" hidden></p></div>
+      <div class="family-card"><h3 data-t="groom">Amir Faizan</h3><p id="groomParents" hidden></p></div>
+      <div class="family-card"><h3 data-t="bride">Kuheli Khatun</h3><p id="brideParents" hidden></p></div>
     </div>
   </section>
 
   <section class="countdown">
+    <p class="eyebrow" data-compact></p>
     <h2 data-i="countTitle">Countdown to the engagement</h2>
     <p class="bn accent sub" lang="bn">শুভ বাগদান</p>
     <div class="count" id="count">
@@ -118,15 +123,17 @@
 
   <section class="details scallop" id="details">
     <div class="details-copy">
+      <p class="eyebrow light" data-i="saveDate">Save the date</p>
       <h2 data-i="eventTitle">Event details</h2>
       <dl>
         <div><i class="ic i-date"></i><dt data-i="date">Date</dt><dd data-date></dd></div>
         <div><i class="ic i-time"></i><dt data-i="time">Time</dt><dd data-time></dd></div>
-        <div><i class="ic i-place"></i><dt data-i="venue">Venue</dt><dd><span id="venueName" hidden></span><span data-place></span></dd></div>
+        <div><i class="ic i-place"></i><dt data-i="venue">Venue</dt><dd><span id="venueName" hidden></span><span class="sub-detail" data-place></span></dd></div>
       </dl>
-      <button class="btn gold" id="ics" type="button" data-i="calendar" hidden>Add to calendar</button>
+      <div class="actions details-actions">
+        <button class="btn gold" id="ics" type="button" data-i="calendar" hidden>Add to calendar</button>
+      </div>
     </div>
-    <img class="stage" src="assets/stage.webp" width="1200" height="800" loading="lazy" alt="A wedding stage with a cream sofa and flower garlands">
     <div class="where" id="venue">
       <iframe class="map" id="map" title="Map of the venue" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       <a class="btn gold" id="mapLink" target="_blank" rel="noopener" data-i="openMap">Open in Google Maps</a>
@@ -135,7 +142,7 @@
 
   <section class="rsvp scallop" id="rsvp">
     <h2 data-i="rsvpTitle">RSVP</h2>
-    <p data-i="rsvpBody">Please let us know if you will be joining us.</p>
+    <p class="rsvp-lead" data-i="rsvpBody">Please let us know if you will be joining us.</p>
     <form id="form">
       <label><i class="ic i-person"></i><span data-i="yourName">Your name</span><input name="name" autocomplete="name" maxlength="60" required></label>
       <label><i class="ic i-phone"></i><span data-i="phone">Phone number (optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="20"></label>
@@ -143,6 +150,7 @@
       <button class="btn" id="confirm" data-i="confirm">Confirm on WhatsApp</button>
       <p class="soon" id="rsvpSoon" data-i="rsvpSoon" hidden>RSVP opens soon, in shaa Allah.</p>
     </form>
+    <p class="contact" id="contact" hidden><i class="ic i-phone" aria-hidden="true"></i><span data-i="contact">For any questions, call</span> <a id="contactLink"></a></p>
   </section>
 
   <section class="dua scallop">
@@ -155,7 +163,7 @@
   <footer>
     <div class="player" id="player"><div id="yt"></div></div>
     <div>
-      <p class="credit" id="songCredit">Music: Shukran Allah, played by YouTube</p>
+      <p class="credit" id="songCredit">Music: Bismillah — Salim-Sulaiman, played by YouTube</p>
       <p class="credit">Graphics: Openclipart, Material Design Icons. Photos: WordPress Photo Directory, rawpixel (CC0)</p>
       <p class="credit">Alpona: <a href="https://commons.wikimedia.org/wiki/File:39x39_inches_ALPANA_CNTRE.jpg" target="_blank" rel="noopener">Tripan123</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, modified</p>
     </div>
