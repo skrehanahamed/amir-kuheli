@@ -32,6 +32,7 @@
   let lang = "en";
   const L = (en, bn) => (lang === "bn" ? bn || en : en);
   const digits = (n) => (lang === "bn" ? String(n).replace(/\d/g, (x) => "০১২৩৪৫৬৭৮৯"[x]) : String(n));
+  const whole = (names) => names.split(" & ").map((n) => n.replace(/ /g, "\u00a0")).join(" & "); // keep each name on one line
   const put = (id, text) => { $(id).textContent = text || ""; $(id).hidden = !text; };
 
   const start = c.date ? new Date(`${c.date}T${c.time || "00:00"}:00+05:30`) : null;
@@ -104,8 +105,8 @@
     all("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
     all("select option").forEach((o) => { o.textContent = digits(o.value); });
     put("guest", guest && L(`For ${guest}`, `${guest}-এর জন্য`));
-    put("groomParents", c.groomParents && L(`One and only son of ${c.groomParents}`, `${c.groomParentsBn || c.groomParents}-এর একমাত্র পুত্র`));
-    put("brideParents", c.brideParents && L(`Daughter of ${c.brideParents}`, `পিতা-মাতা: ${c.brideParentsBn || c.brideParents}`));
+    put("groomParents", c.groomParents && L(`One and only son of ${whole(c.groomParents)}`, `${c.groomParentsBn || c.groomParents}-এর একমাত্র পুত্র`));
+    put("brideParents", c.brideParents && L(`Daughter of ${whole(c.brideParents)}`, `পিতা-মাতা: ${c.brideParentsBn || c.brideParents}`));
     put("venueName", L(c.venueName, c.venueNameBn));
     calendar();
     tick();

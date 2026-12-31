@@ -4,9 +4,9 @@ window.INVITE = {
   bride: "Kuheli Khatun",
   groomBn: "সেখ আমির ফাইজান",                          // names in Bengali: please check the spelling
   brideBn: "কুহেলি খাতুন",
-  groomParents: "Sk Azizul Haque",                 // shown as "One and only son of ..."
+  groomParents: "Sk Azizul Haque & Rehana Sultana",  // shown as "One and only son of ..."
   brideParents: "Kousher Ali & Sabila Khatun",
-  groomParentsBn: "সেখ আজিজুল হক",
+  groomParentsBn: "সেখ আজিজুল হক ও রেহানা সুলতানা",
   brideParentsBn: "কাউসার আলী ও সাবিলা খাতুন",
 
   // Date and start time in India (24-hour format, e.g. "11:00" for 11 AM).
