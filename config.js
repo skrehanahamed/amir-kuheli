@@ -10,7 +10,7 @@ window.INVITE = {
   brideParentsBn: "কাউসার আলী ও সাবিলা খাতুন",
 
   // Date and start time in India (24-hour format, e.g. "11:00" for 11 AM).
-  date: "2027-01-15",
+  date: "2027-01-17",
   time: "11:00",
   durationHours: 7,
 

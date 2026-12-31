@@ -75,6 +75,22 @@
     set("s", left % 60);
   };
 
+  // The month of the engagement, with the day marked
+  const calendar = () => {
+    if (!dated) { $("calendar").hidden = true; return; }
+    const [y, m, day] = c.date.split("-").map(Number);
+    const loc = L("en-IN", "bn-IN-u-nu-beng"), utc = (d) => new Date(Date.UTC(y, m - 1, d));
+    const cell = (text, cls) => { const el = document.createElement("span"); el.textContent = text; if (cls) el.className = cls; return el; };
+    const title = document.createElement("p");
+    title.textContent = utc(1).toLocaleDateString(loc, { timeZone: "UTC", month: "long", year: "numeric" });
+    const grid = document.createElement("div");
+    const first = utc(1).getUTCDay(), total = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    for (let i = 0; i < 7; i++) grid.append(cell(utc(1 - first + i).toLocaleDateString(loc, { timeZone: "UTC", weekday: "narrow" }), "wd"));
+    for (let i = 0; i < first; i++) grid.append(cell(""));
+    for (let d = 1; d <= total; d++) grid.append(cell(digits(d), d === day ? "the-day" : ""));
+    $("calendar").replaceChildren(title, grid);
+  };
+
   const render = () => {
     document.documentElement.lang = lang;
     all("[data-i]").forEach((el) => { el.textContent = lang === "bn" ? BN[el.dataset.i] : EN[el.dataset.i]; });
@@ -91,6 +107,7 @@
     put("groomParents", c.groomParents && L(`Son of ${c.groomParents}`, `পিতা-মাতা: ${c.groomParentsBn || c.groomParents}`));
     put("brideParents", c.brideParents && L(`Daughter of ${c.brideParents}`, `পিতা-মাতা: ${c.brideParentsBn || c.brideParents}`));
     put("venueName", L(c.venueName, c.venueNameBn));
+    calendar();
     tick();
     paint();
   };
@@ -268,8 +285,8 @@
       player.playVideo();
     }
     if (!calm) {
-      for (let i = 0; i < 36; i++) setTimeout(petal, 150 + i * 14, true);
-      setInterval(petal, 2400);
+      for (let i = 0; i < 26; i++) setTimeout(petal, 150 + i * 14, true);
+      setInterval(petal, 3600);
     }
     document.body.classList.add("opened");
     gate.classList.add("open");
@@ -277,7 +294,7 @@
     main.inert = false;
     sound.hidden = !c.youtubeId;
     $("title").focus({ preventScroll: true });
-    setTimeout(() => { gate.hidden = true; }, 1200);
+    setTimeout(() => { gate.hidden = true; }, 1700);
   };
 
   // Share without the guest's name in the link
